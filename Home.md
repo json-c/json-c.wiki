@@ -1,1 +1,32 @@
-Welcome to the json-c wiki!
+# JSON-C - A JSON implementation in C
+
+(Note: this is the current site for json-c.  The content over at metaparadigm.com is obsolete.)
+
+## Overview
+
+JSON-C implements a reference counting object model that allows you to easily 
+construct JSON objects in C, output them as JSON formatted strings and parse 
+JSON formatted strings back into the C representation of JSON objects.
+
+## Building
+To setup JSON-C to build on your system please run **configure**
+**make**
+
+If you are on Win32 and are not using the VS project file, be sure 
+to rename **config.h.win32** to **config.h** before building.
+
+## Documentation
+Doxygen generated documentation exists <a href="doc/html/json__object_8h.html">here</a>
+and Win32 specific notes can be found <a href="README-WIN32.html">here</a>.
+
+## <a href="https://github.com/json-c/json-c">GIT Reposository</a>
+
+`git clone https://github.com/json-c/json-c.git`
+
+## <a href="http://groups.google.com/group/json-c">Mailing List</a>
+
+Send email to **json-c _at_ googlegroups _dot_ com**
+
+## License
+This program is free software; you can redistribute it and/or modify 
+it under the terms of the MIT License.
