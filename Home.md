@@ -16,8 +16,8 @@ If you are on Win32 and are not using the VS project file, be sure
 to rename **config.h.win32** to **config.h** before building.
 
 ## Documentation
-Doxygen generated documentation exists <a href="doc/html/json__object_8h.html">here</a>
-and Win32 specific notes can be found <a href="README-WIN32.html">here</a>.
+Doxygen generated documentation exists <a href="http://json-c.github.com/json-c/">here</a>
+and Win32 specific notes can be found <a href="http://json-c.github.com/json-c/json-c-0.10/README-WIN32.html">here</a>.
 
 ## <a href="https://github.com/json-c/json-c">GIT Reposository</a>
 
