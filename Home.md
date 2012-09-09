@@ -8,9 +8,16 @@ JSON-C implements a reference counting object model that allows you to easily
 construct JSON objects in C, output them as JSON formatted strings and parse 
 JSON formatted strings back into the C representation of JSON objects.
 
+Fetch release tarballs from <a href="/json-c/json-c/downloads"> the downloads page</a>.
+
 ## Building
-To setup JSON-C to build on your system please run **configure**
-**make**
+To setup JSON-C to build on your system please run:
+
+    ./configure --prefix=/some/install/path
+    make
+    make check
+    make install
+
 
 If you are on Win32 and are not using the VS project file, be sure 
 to rename **config.h.win32** to **config.h** before building.
