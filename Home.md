@@ -8,7 +8,9 @@ JSON-C implements a reference counting object model that allows you to easily
 construct JSON objects in C, output them as JSON formatted strings and parse 
 JSON formatted strings back into the C representation of JSON objects.
 
-Fetch release tarballs from <a href="/json-c/json-c/downloads"> the downloads page</a>.
+Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page</a>.
+
+Note: the <a href="/json-c/json-c/downloads">legacy github downloads page</a> is still available until they disable it, but any new releases will NOT be placed there.
 
 ## Building
 To setup JSON-C to build on your system please run:
