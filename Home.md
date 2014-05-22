@@ -57,7 +57,7 @@ For detailed information on using json-c, refer to the
 
 There are also specific notes for <a href="http://json-c.github.com/json-c/json-c-0.10/README-WIN32.html">building on Win32</a>.
 
-## <a href="https://github.com/json-c/json-c">GIT Reposository</a>
+## <a href="https://github.com/json-c/json-c">GIT Repository</a>
 
 `git clone https://github.com/json-c/json-c.git`
 
