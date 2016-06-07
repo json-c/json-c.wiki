@@ -12,8 +12,8 @@ Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/re
 
 ### SHA-256 checksums:
 These can be verified by running "openssl sha -sha256 json-c-0.12.1.tar.gz"
-SHA256(json-c-0.12.1-nodoc.tar.gz)= 5a617da9aade997938197ef0f8aabd7f97b670c216dc173977e1d56eef9e1291
-SHA256(json-c-0.12.1.tar.gz)= 2a136451a7932d80b7d197b10441e26e39428d67b1443ec43bbba824705e1123
+* SHA256(json-c-0.12.1-nodoc.tar.gz)= 5a617da9aade997938197ef0f8aabd7f97b670c216dc173977e1d56eef9e1291
+* SHA256(json-c-0.12.1.tar.gz)= 2a136451a7932d80b7d197b10441e26e39428d67b1443ec43bbba824705e1123
 
 
 Older releases:
