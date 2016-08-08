@@ -67,6 +67,8 @@ There are also specific notes for <a href="http://json-c.github.com/json-c/json-
 
 Send email to **json-c _at_ googlegroups _dot_ com**
 
+You'll need to join the group first, see: https://groups.google.com/forum/?nomobile=true#!forum/json-c
+
 ## License
 This program is free software; you can redistribute it and/or modify 
 it under the terms of the MIT License.
