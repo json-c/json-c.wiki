@@ -22,4 +22,4 @@ See also [#487](https://github.com/json-c/json-c/issues/487)
 ** After a review of diffs, I can confirm that all changes on the json-c-0.13 branch, other than those specific to that release, are present on the master branch as well.  i.e. we didn't forget to forward port anything.
 ## Next release commits:
 * There are 205 commits between d582d3ae5..31f1ab2be  (master as of 2020-04-04)
-** Some of these will have been merged to json-c-0.13 already.
+** 190 commits after excluding those that have been released in json-c-0.13.1-20180305 already.
