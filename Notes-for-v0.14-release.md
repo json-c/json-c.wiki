@@ -2,10 +2,10 @@ WIP notes about a new v0.14 release.
 See also [#487](https://github.com/json-c/json-c/issues/487)
 
 # Prerequisites/tasks:
-* Before creating this, we should close out [#334](https://github.com/json-c/json-c/issues/334), fully implementing cmake for builds and eliminating the autoconf machinery.
-    * autoconf machinery is gone now, I believe two things remain to be sorted out:
+* DONE: Before creating this, we should close out [#334](https://github.com/json-c/json-c/issues/334), fully implementing cmake for builds and eliminating the autoconf machinery.
+    * autoconf machinery is gone now
     * WON'T DO: #570- Figure out what needs to be done with Android.configure.mk
-    * #569 - Handling of -Bsymbolic-function in CMakeLists.txt is deficient
+    * DONE: #569 - Handling of -Bsymbolic-function in CMakeLists.txt is deficient
 * DONE: Analyze 0.13 branch to see if anything was missed.
 * Analyze APIs to produce list of changes (added/removed/updated funcs, etc...), and detect backwards compat issues
 * Create tentative release notes
