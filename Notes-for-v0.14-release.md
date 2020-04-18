@@ -10,14 +10,12 @@ See also [#487](https://github.com/json-c/json-c/issues/487)
 * DONE (thanks @besser82!) Analyze APIs to produce list of changes (added/removed/updated funcs, etc...), and detect backwards compat issues
     * Results: removed lh_abort(), lh_table_lookup(), json_tokener_error_size changed from 14 to 15 due to a new value in the enum.
     * Other "high severity" results are internal to json_object_private.h, and thus not of concern
-    * 9 new functions added:
+    * 7 new functions added:
         * json_object_get_uint64 ( struct json_object const* jso )
         * json_object_new_null ( )
         * json_object_new_uint64 ( uint64_t i )
         * json_object_set_uint64 ( struct json_object* jso, uint64_t new_value )
         * json_tokener_get_parse_end ( struct json_tokener* tok )
-        * json_tokener_validate_utf8 ( char const c, unsigned int* nBytes )
-        * json_abort ( char const* message )
         * json_object_from_fd_ex ( int fd, int in_depth )
         * json_parse_uint64 ( char const* buf, uint64_t* retval )
 * Create tentative release notes
