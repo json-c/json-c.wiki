@@ -35,15 +35,14 @@ This is meant to go in ChangeLog.
 DRAFT DRAFT DRAFT - needs polishing, and check whether any other issues/PRs are worth including here.
 
 ## Removals/deprecations
-* f83cf24 -  Remove the previously deprecated bits.h and the lh_abort() function.
-* a190314  -     Remove the previously deprecated lh_table_lookup() function, in favor of lh_table_lookup_ex().
-* 0992aac - Remove the TRUE and FALSE defines.
-Above are already in ChangeLog
+* bits.h has been removed
+* lh_abort() has been removed
+* lh_table_lookup() has been removed, use lh_table_lookup_ex() instead.
+* Remove TRUE and FALSE defines, use 1 and 0 instead.
+* autoconf support, including autogen.sh, has been removed.  See details about cmake, below.
+* With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener is deprecated now.
 
-* 95737df9 - Remove autoconf machinery, we're using cmake now.
-* With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener is considered deprecated now.
-
-## Bug fixes
+## Significant bug fixes
 * PR#389 - 5ea6a0 - Add an assert to explicitly crash when _ref_count is corrupted, instead of a later "double free" error.
 * f8c632f5 - Issue #407: fix incorrect casts in calls to ctype functions (isdigit and isspace) so we don't crash when asserts are enabled on certain platforms and characters > 128 are parsed.
 * e3752b5 - Issue #418: Fix docs for json_util_from_fd and json_util_from_file to say that they return NULL on failures.
@@ -55,37 +54,53 @@ Above are already in ChangeLog
 eae040a8 - Issue #488: use JSON_EXPORT on functions so they are properly exported on Windows.
 * 518f337c - Issue #539: use an internal-only serializer function in json_object_new_double_s() to avoid potential conflicts with user code that uses the json_object_userdata_to_json_string serializer.
 
+* TODO: examine issues_closed_for_0.14.md and consider listing other notable issues here.
 
-## Improvements and new features
-* f2e991a3, etc.... - The realm CMake support
-    * 581b94b3 - Add a shim script to ease shift from autoconf to cmake.
-    * XXX this needs more explanation, incl -DDISABLE_WERROR=ON, etc...
 
-* df7833e,8b162c4,31f1ab2 - Format json-c with clang-format tool and update the style guide (STYLE.txt) to explain that all files should be run through clang-format before being committed.
+## Notable improvements and new features
+
+### Builds and documentation
+* Build machinery has been switched to CMake.  See README.md for details about how to build.
+    * To ease the transition, there is a `cmake-configure` wrapper that emulates the old autoconf-based configure script.
+    * This has enabled improvements to the build on Windows system; also all public functions have been fixed to be properly exported.  For best results, use Visual Studio 2015 or newer.
+* The json-c style guide has been updated to specify the use of clang-format, and all code has been reformatted.
     * Since many lines of code have trivial changes now, when using git blame, be sure to specify -w
+* Numerous improvements have been made to the documentation including function effects on refcounts, when passing a NULL is safe, and so on.
 
-* 05b41b15 - Add a json_tokener_get_parse_end() function to replace direct access of tok->char_offset.
+### json_tokener changes
+* Added a json_tokener_get_parse_end() function to replace direct access of tok->char_offset.
     * The char_offset field, and the rest of the json_tokener structure remain exposed for now, but expect a future release to hide it like is done with json_object_private.h
 
-* Various improvements to the build on Windows systems, including properly exporting all public functions.  Only partial support for <VS2013
-* Improvements to documentation including function effects on refcounts, when passing a NULL is safe, a numerous other changes.
+* json_tokener_parse_ex() now accepts a new JSON_TOKENER_VALIDATE_UTF8 flag to validate that input is UTF8.
+If validation fails, json_tokener_get_error(tok) will return json_tokener_error_parse_utf8_string (see enum json_tokener_error).
 
-* baed9983 - Add a json_object_from_fd_ex() function, to allow the max nesting depth to be specified.
-Many updates were made to test cases, increasing code covered.  3d3b0149 - There is now a quick way (JSONC_TEST_TRACE=1) to turn on shell tracing in tests.
-* 010f33d4 - Add a json_object_new_null() function which simply returns NULL.  Its use is not recommended.
-
-* 0ffdbb2 - Add a JSON_TOKENER_VALIDATE_UTF8 option to json_tokener that will reject a JSON message with the new value json_tokener_error_parse_utf8_string (see enum json_tokener_error) if it is not valid UTF8.
-
-* 3c3b5920,etc... - Add support for one extra bit of magnitude in positive integers, up to uint64_t.
-    * New methods:
-        * json_object_new_uint64(uint64_t)
-        * uint64_t json_object_get_uint64(json_object)
-        * json_object_set_uint64(json_object, uint64_t)
-    * json_tokener will parse values up to UINT64_MAX (18446744073709551615)
-    * Existing methods returning int32_t or int64_t will cap out-of-range values at INT32_MAX or INT64_MAX.
+### Miscellaneous changes
+* Add support for unsigned 64-bit integers, uint64_t, to gain one extra bit of magnitude for positive ints.
+    * json_tokener will now parse values up to UINT64_MAX (18446744073709551615)
+    * Existing methods returning int32_t or int64_t will cap out-of-range values at INT32_MAX or INT64_MAX, preserving existing behavior.
     * The implementation includes the possibility of easily extending this to larger sizes in the future.
 
+* A total of 7 new functions were added:
+    * json_object_get_uint64 ( struct json_object const* jso )
+    * json_object_new_uint64 ( uint64_t i )
+    * json_object_set_uint64 ( struct json_object* jso, uint64_t new_value )
+    * json_parse_uint64 ( char const* buf, uint64_t* retval )
+        * See description of uint64 support, above.
+    * json_tokener_get_parse_end ( struct json_tokener* tok )
+        * See details under "json_tokener changes", above.
+    * json_object_from_fd_ex ( int fd, int in_depth )
+        * Allows the max nesting depth to be specified.
+    * json_object_new_null ( )
+        * Simply returns NULL.  Its use is not recommended.
+
 * The size of struct json_object has decreased from 96 bytes to 88 bytes.
+
+
+### Testing
+* Many updates were made to test cases, increasing code covered.  
+* There is now a quick way (JSONC_TEST_TRACE=1) to turn on shell tracing in tests.
+
+
 
 # Task details
 ## Previous release analysis:
