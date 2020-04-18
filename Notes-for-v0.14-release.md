@@ -7,7 +7,19 @@ See also [#487](https://github.com/json-c/json-c/issues/487)
     * WON'T DO: #570- Figure out what needs to be done with Android.configure.mk
     * DONE: #569 - Handling of -Bsymbolic-function in CMakeLists.txt is deficient
 * DONE: Analyze 0.13 branch to see if anything was missed.
-* Analyze APIs to produce list of changes (added/removed/updated funcs, etc...), and detect backwards compat issues
+* DONE (thanks @besser82!) Analyze APIs to produce list of changes (added/removed/updated funcs, etc...), and detect backwards compat issues
+    * Results: removed lh_abort(), lh_table_lookup(), json_tokener_error_size changed from 14 to 15 due to a new value in the enum.
+    * Other "high severity" results are internal to json_object_private.h, and thus not of concern
+    * 9 new functions added:
+        * json_object_get_uint64 ( struct json_object const* jso )
+        * json_object_new_null ( )
+        * json_object_new_uint64 ( uint64_t i )
+        * json_object_set_uint64 ( struct json_object* jso, uint64_t new_value )
+        * json_tokener_get_parse_end ( struct json_tokener* tok )
+        * json_tokener_validate_utf8 ( char const c, unsigned int* nBytes )
+        * json_abort ( char const* message )
+        * json_object_from_fd_ex ( int fd, int in_depth )
+        * json_parse_uint64 ( char const* buf, uint64_t* retval )
 * Create tentative release notes
     * DONE: collect first draft of commits worth mentioning (range: d582d3ae5..31f1ab2be)
     * erh: Revise first draft of commits into polished list
@@ -64,7 +76,7 @@ eae040a8 - Issue #488: use JSON_EXPORT on functions so they are properly exporte
 Many updates were made to test cases, increasing code covered.  3d3b0149 - There is now a quick way (JSONC_TEST_TRACE=1) to turn on shell tracing in tests.
 * 010f33d4 - Add a json_object_new_null() function which simply returns NULL.  Its use is not recommended.
 
-* 0ffdbb2 - Add a JSON_TOKENER_VALIDATE_UTF8 option to json_tokener that will reject a JSON message with the error json_tokener_error_parse_utf8_string if it is not valid UTF8.
+* 0ffdbb2 - Add a JSON_TOKENER_VALIDATE_UTF8 option to json_tokener that will reject a JSON message with the new value json_tokener_error_parse_utf8_string (see enum json_tokener_error) if it is not valid UTF8.
 
 * 3c3b5920,etc... - Add support for one extra bit of magnitude in positive integers, up to uint64_t.
     * New methods:
@@ -75,6 +87,7 @@ Many updates were made to test cases, increasing code covered.  3d3b0149 - There
     * Existing methods returning int32_t or int64_t will cap out-of-range values at INT32_MAX or INT64_MAX.
     * The implementation includes the possibility of easily extending this to larger sizes in the future.
 
+* The size of struct json_object has decreased from 96 bytes to 88 bytes.
 
 # Task details
 ## Previous release analysis:
