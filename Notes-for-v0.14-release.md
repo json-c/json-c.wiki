@@ -43,6 +43,8 @@ DRAFT DRAFT DRAFT
 * Remove TRUE and FALSE defines, use 1 and 0 instead.
 * autoconf support, including autogen.sh, has been removed.  See details about cmake, below.
 * With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener is deprecated now.
+* The use of Android.configure.mk to build for Android no longer works, and it is unknown how (or if) the new cmake-based build machinery can be used.
+    * Reports of success, or pull requests to correct issues are welcome.
 
 ## Notable improvements and new features
 
