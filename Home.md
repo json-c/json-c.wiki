@@ -10,30 +10,32 @@ It aims to conform to <a href="https://tools.ietf.org/html/rfc7159">RFC 7159</a>
 Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page (Amazon S3)</a>.
 
 ### SHA-256 checksums:
-These can be verified by running "openssl sha -sha256 json-c-0.13.1.tar.gz"
-* SHA256(json-c-0.13.1-nodoc.tar.gz)= 94a26340c0785fcff4f46ff38609cf84ebcd670df0c8efd75d039cc951d80132
-* SHA256(json-c-0.13.1.tar.gz)= b87e608d4d3f7bfdd36ef78d56d53c74e66ab278d318b71e6002a369d36f4873
+These can be verified by running "openssl sha -sha256 json-c-0.14.tar.gz"
+* SHA256(json-c-0.14-nodoc.tar.gz)= 99914e644a25201d82ccefa20430f7515c110923360f9ef46755527c02412afa
+* SHA256(json-c-0.14.tar.gz)= b377de08c9b23ca3b37d9a9828107dff1de5ce208ff4ebb35005a794f30c6870
 
 ### MD5 checksums:
-These can be verified by running "openssl md5 json-c-0.13.1.tar.gz"
-* MD5(json-c-0.13.1-nodoc.tar.gz)= 429de1acd9722975a010d1a12cef740d
-* MD5(json-c-0.13.1.tar.gz)= 04969ad59cc37bddd83741a08b98f350
+These can be verified by running "openssl md5 json-c-0.14.tar.gz"
+* MD5(json-c-0.14-nodoc.tar.gz)= 4c1073eaf4b5acaee302933b78cf41b2
+* MD5(json-c-0.14.tar.gz)= 72cbb065b43376d825cd521d115ae1f6
 
 Checksums for older releases can be found below.
 
 ## Building
+See [README.md](https://github.com/json-c/json-c/blob/master/README.md) for full details.
 To setup JSON-C to build on your system please run:
 
-    ./configure --prefix=/some/install/path
-    make
-    make check
-    make install
+    tar xzf json-c-0.14.tar.gz
+    mkdir build
+    cd build
+    cmake -DCMAKE_INSTALL_PREFIX=/some/install/path ../json-c-0.14
+    make all test install
 
-If you are on Win32 you will need to use <a href="https://cmake.org/">CMake</a>.  Generally, the commands are:
+If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or similar:
 
     mkdir build
     cd build
-    cmake .
+    cmake ../json-c-0.14
     msbuild "json-c.vcxproj" /m /verbosity:normal /p:OutDir=lib\
 
 ## Documentation
@@ -58,6 +60,10 @@ it under the terms of the MIT License.
 ## Checksums for older releases
 
 SHA-256 Checksums:
+* SHA256(json-c-0.14-nodoc.tar.gz)= 99914e644a25201d82ccefa20430f7515c110923360f9ef46755527c02412afa
+* SHA256(json-c-0.14.tar.gz)= b377de08c9b23ca3b37d9a9828107dff1de5ce208ff4ebb35005a794f30c6870
+* SHA256(json-c-0.13.1-nodoc.tar.gz)= 94a26340c0785fcff4f46ff38609cf84ebcd670df0c8efd75d039cc951d80132
+* SHA256(json-c-0.13.1.tar.gz)= b87e608d4d3f7bfdd36ef78d56d53c74e66ab278d318b71e6002a369d36f4873
 * SHA256(json-c-0.13-nodoc.tar.gz)= 8572760646e9d23ee68f967ca62fa134a97b931665fd9af562192b7788c95a06
 * SHA256(json-c-0.13.tar.gz)= 0316780be9ad16c42d7c26b015a784fd5df4b0909fef0aba51cfb13e492ac24d
 * SHA256(json-c-0.12.1-nodoc.tar.gz)= 5a617da9aade997938197ef0f8aabd7f97b670c216dc173977e1d56eef9e1291
@@ -71,6 +77,10 @@ SHA-256 Checksums:
 * 702a486c9bf8e19137d484ab5c49b4ad314eb5e1fe37062a72c0a0fa39439475  json-c-0.9.tar.gz
 
 MD5 Checksums:
+* MD5(json-c-0.14-nodoc.tar.gz)= 4c1073eaf4b5acaee302933b78cf41b2
+* MD5(json-c-0.14.tar.gz)= 72cbb065b43376d825cd521d115ae1f6
+* MD5(json-c-0.13.1-nodoc.tar.gz)= 429de1acd9722975a010d1a12cef740d
+* MD5(json-c-0.13.1.tar.gz)= 04969ad59cc37bddd83741a08b98f350
 * MD5(json-c-0.13-nodoc.tar.gz)= e6c7a5a3552f7fcdc051c928b99597bc
 * MD5(json-c-0.13.tar.gz)= 11fc5d90c77375e5fc8401e8b9efbf21
 * MD5(json-c-0.12.1-nodoc.tar.gz)= 5b91ab230d9b6b0ee20fc19cf25094f5
