@@ -36,7 +36,7 @@ See also [#487](https://github.com/json-c/json-c/issues/487)
 This is meant to go in ChangeLog.
 DRAFT DRAFT DRAFT
 
-## Removals/deprecations
+## Deprecated and removed features:
 * bits.h has been removed
 * lh_abort() has been removed
 * lh_table_lookup() has been removed, use lh_table_lookup_ex() instead.
