@@ -1,3 +1,9 @@
+DONE: json-c 0.14 has been released.
+
+See announcement at https://groups.google.com/forum/#!topic/json-c/yLwwAqiRf-4
+
+***
+
 WIP notes about a new v0.14 release.
 See also [#487](https://github.com/json-c/json-c/issues/487)
 
