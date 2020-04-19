@@ -31,6 +31,8 @@ See also [#487](https://github.com/json-c/json-c/issues/487)
 
 # List of things that are included in this release as compared to [v0.13](https://github.com/json-c/json-c/tree/json-c-0.13):
 
+***
+
 This is meant to go in ChangeLog.
 DRAFT DRAFT DRAFT
 
@@ -41,20 +43,6 @@ DRAFT DRAFT DRAFT
 * Remove TRUE and FALSE defines, use 1 and 0 instead.
 * autoconf support, including autogen.sh, has been removed.  See details about cmake, below.
 * With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener is deprecated now.
-
-## Significant bug fixes
-For the full list of issues and pull requests since the previous release, please see issues_closed_for_0.14.md
-
-* [Issue #389](https://github.com/json-c/json-c/issues/389): Add an assert to explicitly crash when _ref_count is corrupted, instead of a later "double free" error.
-* [Issue #407](https://github.com/json-c/json-c/issues/407): fix incorrect casts in calls to ctype functions (isdigit and isspace) so we don't crash when asserts are enabled on certain platforms and characters > 128 are parsed.
-* [Issue #418](https://github.com/json-c/json-c/issues/418): Fix docs for json_util_from_fd and json_util_from_file to say that they return NULL on failures.
-* [Issue #422](https://github.com/json-c/json-c/issues/422): json_object.c:set errno in json_object_get_double() when called on a json_type_string object with bad content.
-* [Issue #453](https://github.com/json-c/json-c/issues/453): Fixed misalignment in JSON serialization when JSON_C_TO_STRING_SPACED and JSON_C_TO_STRING_PRETTY are used together.
-* [Issue #463](https://github.com/json-c/json-c/issues/463): fix newlocale() call to use LC_NUMERIC_MASK instead of LC_NUMERIC, and remove incorrect comment.
-* [Issue #486](https://github.com/json-c/json-c/issues/486): append a missing ".0" to negative double values to ensure they are serialized as floating point numbers.
-* [Issue #488](https://github.com/json-c/json-c/issues/488): use JSON_EXPORT on functions so they are properly exported on Windows.
-* [Issue #539](https://github.com/json-c/json-c/issues/539): use an internal-only serializer function in json_object_new_double_s() to avoid potential conflicts with user code that uses the json_object_userdata_to_json_string serializer.
-
 
 ## Notable improvements and new features
 
@@ -73,12 +61,11 @@ For the full list of issues and pull requests since the previous release, please
 * json_tokener_parse_ex() now accepts a new JSON_TOKENER_VALIDATE_UTF8 flag to validate that input is UTF8.
 If validation fails, json_tokener_get_error(tok) will return json_tokener_error_parse_utf8_string (see enum json_tokener_error).
 
-### Miscellaneous changes
+### Other changes and additions
 * Add support for unsigned 64-bit integers, uint64_t, to gain one extra bit of magnitude for positive ints.
     * json_tokener will now parse values up to UINT64_MAX (18446744073709551615)
     * Existing methods returning int32_t or int64_t will cap out-of-range values at INT32_MAX or INT64_MAX, preserving existing behavior.
     * The implementation includes the possibility of easily extending this to larger sizes in the future.
-
 * A total of 7 new functions were added:
     * json_object_get_uint64 ( struct json_object const* jso )
     * json_object_new_uint64 ( uint64_t i )
@@ -94,8 +81,24 @@ If validation fails, json_tokener_get_error(tok) will return json_tokener_error_
 * The size of struct json_object has decreased from 96 bytes to 88 bytes.
 
 ### Testing
-* Many updates were made to test cases, increasing code covered.  
+* Many updates were made to test cases, increasing code coverage.
 * There is now a quick way (JSONC_TEST_TRACE=1) to turn on shell tracing in tests.
+* To run tests, use `make test`; the old "check" target no longer exists.
+
+## Significant bug fixes
+For the full list of issues and pull requests since the previous release, please see issues_closed_for_0.14.md
+
+* [Issue #389](https://github.com/json-c/json-c/issues/389): Add an assert to explicitly crash when _ref_count is corrupted, instead of a later "double free" error.
+* [Issue #407](https://github.com/json-c/json-c/issues/407): fix incorrect casts in calls to ctype functions (isdigit and isspace) so we don't crash when asserts are enabled on certain platforms and characters > 128 are parsed.
+* [Issue #418](https://github.com/json-c/json-c/issues/418): Fix docs for json_util_from_fd and json_util_from_file to say that they return NULL on failures.
+* [Issue #422](https://github.com/json-c/json-c/issues/422): json_object.c:set errno in json_object_get_double() when called on a json_type_string object with bad content.
+* [Issue #453](https://github.com/json-c/json-c/issues/453): Fixed misalignment in JSON serialization when JSON_C_TO_STRING_SPACED and JSON_C_TO_STRING_PRETTY are used together.
+* [Issue #463](https://github.com/json-c/json-c/issues/463): fix newlocale() call to use LC_NUMERIC_MASK instead of LC_NUMERIC, and remove incorrect comment.
+* [Issue #486](https://github.com/json-c/json-c/issues/486): append a missing ".0" to negative double values to ensure they are serialized as floating point numbers.
+* [Issue #488](https://github.com/json-c/json-c/issues/488): use JSON_EXPORT on functions so they are properly exported on Windows.
+* [Issue #539](https://github.com/json-c/json-c/issues/539): use an internal-only serializer function in json_object_new_double_s() to avoid potential conflicts with user code that uses the json_object_userdata_to_json_string serializer.
+
+***
 
 # Task details
 ## Previous release analysis:
