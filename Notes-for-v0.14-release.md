@@ -42,7 +42,7 @@ DRAFT DRAFT DRAFT
 * lh_table_lookup() has been removed, use lh_table_lookup_ex() instead.
 * Remove TRUE and FALSE defines, use 1 and 0 instead.
 * autoconf support, including autogen.sh, has been removed.  See details about cmake, below.
-* With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener is deprecated now.
+* With the addition of json_tokener_get_parse_end(), access to internal fields of json_tokener, as well as use of many other symbols and types in json_tokener.h, is deprecated now.
 * The use of Android.configure.mk to build for Android no longer works, and it is unknown how (or if) the new cmake-based build machinery can be used.
     * Reports of success, or pull requests to correct issues are welcome.
 
@@ -50,6 +50,7 @@ DRAFT DRAFT DRAFT
 
 ### Builds and documentation
 * Build machinery has been switched to CMake.  See README.md for details about how to build.
+    * TL;DR: `mkdir build ; cd build ; cmake -DCMAKE_INSTALL_PREFIX=/some/path ../json-c ; make all test install`
     * To ease the transition, there is a `cmake-configure` wrapper that emulates the old autoconf-based configure script.
     * This has enabled improvements to the build on Windows system; also all public functions have been fixed to be properly exported.  For best results, use Visual Studio 2015 or newer.
 * The json-c style guide has been updated to specify the use of clang-format, and all code has been reformatted.
@@ -59,9 +60,8 @@ DRAFT DRAFT DRAFT
 ### json_tokener changes
 * Added a json_tokener_get_parse_end() function to replace direct access of tok->char_offset.
     * The char_offset field, and the rest of the json_tokener structure remain exposed for now, but expect a future release to hide it like is done with json_object_private.h
-
 * json_tokener_parse_ex() now accepts a new JSON_TOKENER_VALIDATE_UTF8 flag to validate that input is UTF8.
-If validation fails, json_tokener_get_error(tok) will return json_tokener_error_parse_utf8_string (see enum json_tokener_error).
+    * If validation fails, json_tokener_get_error(tok) will return json_tokener_error_parse_utf8_string (see enum json_tokener_error).
 
 ### Other changes and additions
 * Add support for unsigned 64-bit integers, uint64_t, to gain one extra bit of magnitude for positive ints.
