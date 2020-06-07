@@ -4,7 +4,7 @@ Originally mentioned in https://github.com/json-c/json-c/issues/535
 
 The rest of this page is meant to be a place to explore this idea more, before or while making changes to code.
 
-See https://github.com/json-c/json-c/tree/json_object-split for work-in-progress changes.
+See https://github.com/json-c/json-c/tree/json_object-split for changes, PR at https://github.com/json-c/json-c/pull/632
 
 Any place we have things like "jso->p.c_string", etc... we instead do:
 
