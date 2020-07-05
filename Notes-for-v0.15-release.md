@@ -2,7 +2,9 @@ WIP notes about a new v0.15 release.
 
 # Prerequisites/tasks:
 * https://github.com/json-c/json-c/issues/594 -  Some subsequent call of lh_get_hash not working 
-* ...others?...
+* DONE: Review json-c-0.14 release branch
+* Cross-check commits vs. ChangeLog  (see raw list of changes, below)
+* Run through steps in RELEASE_NOTES.txt
 
 # List of things that are included in this release as compared to [v0.14](https://github.com/json-c/json-c/tree/json-c-0.14):
 
@@ -20,13 +22,43 @@ WIP notes about a new v0.15 release.
 
 # Task details
 ## Previous release analysis:
-* ...
-* Most recent commit not on the json-c-0.14 branch: `...`
-* First commit on the json-c-0.14 branch: `...`
-* N commits in rrr..json-c-014
-    * X lines of changes, raw
-    * Y lines of changes w/o generated files.
-    * Review diffs, check for 0.14 changes needed in master.
+* Most recent commit before the json-c-0.14 branch: `31ab57ca8ba4812dce46f96f9c3282dc5f4a4820` (master as of 2020-04-19T01:31:48Z)
+    * `git merge-base master json-c-0.14`
+* First commit on the json-c-0.14 branch: `4824a38318bebd24704057f190b7a2d196009920`
+* 5 commits in 31ab57ca8ba4812dce46f96f9c3282dc5f4a4820..json-c-0.14
+    * 16285 lines of changes, raw
+    * 262 lines of changes w/o generated files.
+    * Reviewed diffs, all necessary changes in 0.14 _are_ already in master.
 ## Next release commits:
-* There are M commits between rrr..sss  (master as of YYYY-MM-DD)
-    * ~m changes worth mentioning
+* There are 109 commits between 31ab57ca8ba4812dce46f96f9c3282dc5f4a4820..6fa8b7ff4205b9f88d71eb63a3629eb7bf2f4f86 (master as of YYYY-MM-DD)
+    * ~26 changes worth mentioning
+
+
+## Raw commit log extract
+Clean these up and drop in ChangeLog (if not already present)
+* Issue #471: always create directories with mode 0755, regardless of umask.
+* Add a JSON_TOKENER_ALLOW_TRAILING_CHARS flag for json_tokener_set_flags() to
+* allow multiple objects to be parsed from input even when JSON_TOKENER_STRICT is set.
+* Add an apps directory, and a json_parse program to parse an input file and report on memory usage.  This is intended to provide a way, during development, to test out the memory and performance impacts of a change.
+* Add an initial version of a benchmarking harness for json-c, to be able to more easily compare the performance of different library versions.
+* Fix segmentation fault in CPUID check
+* Issue #588/#589 - Detect broken RDRAND during initialization
+* Fix integer overflows.
+* Prevent division by zero in linkhash.
+* support to build both static and shared libraries
+* PR #592 -     Prevent out of boundary write on malicious input
+* #601/#602 -     fix json_parse_uint64() usage of errno
+* Issue #604: add check for __MINGW32__ in snprintf_compat.h
+* #606  Improved support for IBM operating systems
+* #614 - Prevent truncation on custom double formatters.
+* #451/#617 -     CMake: Add an option to disable the use of thread-local storage.
+* #535/#552 - split struct json_object
+* Issue #626: Restore compatibility with cmake 2.8 by adjusting quoting and explicitly defining the PROJECT_VERSION* variables.
+* #628 -     get_cryptgenrandom_seed: compat with old windows + fallback
+* More fixes for old MSVC builds.
+* fix issue 616: support the surrogate pair in split file.
+* other incremental/partial parse fixes
+* Issue #508/#634: `-fPIC` to link libjson-c.a with libs
+* Add json_object_array_shrink() (and array_list_shrink()) and use it in json_
+* tokener to minimize the amount of memory used.
+* #639/#621 -     build: Add symbol versions to all exported symbols
