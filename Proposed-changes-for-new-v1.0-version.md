@@ -11,4 +11,7 @@ There are a variety of things that might be nice to change but that would be ter
 * Make json_type_null objects actual objects instead of NULL values.  (See https://github.com/json-c/json-c/issues/226)
 * Change json_object_get_string() to skip the call to json_object_to_json_string() and simply return NULL for types object than json_object_string (See https://github.com/json-c/json-c/issues/478)
 * Fail in json_tokener_parser() when not all input is used.
+* Make all (most?) of linkhash.h private
+    * Remove json_object_get_object()
+    * Eliminate theoretically "invalid pointer comparisons" due to LH_EMPTY & LH_FREED (see Issue #641)
 * ...add more here...
