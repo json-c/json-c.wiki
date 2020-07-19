@@ -30,8 +30,8 @@ WIP notes about a new v0.15 release.
     * 262 lines of changes w/o generated files.
     * Reviewed diffs, all necessary changes in 0.14 _are_ already in master.
 ## Next release commits:
-* There are 109 commits between 31ab57ca8ba4812dce46f96f9c3282dc5f4a4820..6fa8b7ff4205b9f88d71eb63a3629eb7bf2f4f86 (master as of YYYY-MM-DD)
-    * ~26 changes worth mentioning
+* There are 109 commits between 31ab57ca8ba4812dce46f96f9c3282dc5f4a4820..78a0f2ea5da393ee19d4bc5a57679babf22b773f (master as of 2020-07-17)
+    * ~30 changes worth mentioning
 
 
 ## Raw commit log extract
@@ -62,3 +62,9 @@ Clean these up and drop in ChangeLog (if not already present)
 * Add json_object_array_shrink() (and array_list_shrink()) and use it in json_
 * tokener to minimize the amount of memory used.
 * #639/#621 -     build: Add symbol versions to all exported symbols
+*     Remove the obsolete config.h.win32
+* #642 Fix a number of things with the generated docs, including translating triple-backtick code blocks into a form doxygen understands.
+    *    Add some more detail about how to use json-c in README.md.
+* Remove the THIS_FUNCTION_IS_DEPRECATED define, we stopped using it long ago.
+* Issue #641: Add a cast to void * to address some theoretically undefined printf behavior.
+
