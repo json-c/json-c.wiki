@@ -1,22 +1,14 @@
 WIP notes about a new v0.15 release.
 
 # Prerequisites/tasks:
-* https://github.com/json-c/json-c/issues/594 -  Some subsequent call of lh_get_hash not working 
+* DONE: https://github.com/json-c/json-c/issues/594 -  Some subsequent call of lh_get_hash not working 
 * DONE: Review json-c-0.14 release branch
-* Cross-check commits vs. ChangeLog  (see raw list of changes, below)
+* DONE: Cross-check commits vs. ChangeLog  (see raw list of changes, below)
 * Run through steps in RELEASE_NOTES.txt
 
 # List of things that are included in this release as compared to [v0.14](https://github.com/json-c/json-c/tree/json-c-0.14):
 
-* ...probably already in ChangeLog?...
-
-## Deprecated and removed features:
-* ...
-## Notable improvements and new features
-* ...
-## Significant bug fixes
-* ...
-
+See ChangeLog instead.
 
 ***
 
