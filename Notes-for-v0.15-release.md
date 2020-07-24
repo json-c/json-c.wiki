@@ -7,7 +7,9 @@ WIP notes about a new v0.15 release.
 * Run through steps in RELEASE_NOTES.txt
     * DONE: Update AUTHORS
     * DONE: Create issues_closed_for_0.15.md file
-    * Perform ABI check with https://github.com/lvc/abi-compliance-checker
+    * DONE: Perform ABI check with https://github.com/lvc/abi-compliance-checker
+        * Several theoretical issues are flagged in json_tokener.h due to changes in enum json_tokener_state and struct json_tokener.  However, those are documented as internal-use-only, so we're not considering this to be an ABI change.
+        * 4 new symbols (functions) and 1 new constant are added.
     * Continue starting at the "Release creation" section.
 
 # List of things that are included in this release as compared to [v0.14](https://github.com/json-c/json-c/tree/json-c-0.14):
