@@ -10,30 +10,30 @@ It aims to conform to <a href="https://tools.ietf.org/html/rfc7159">RFC 7159</a>
 Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page (Amazon S3)</a>.
 
 ### SHA-256 checksums:
-These can be verified by running "openssl sha -sha256 json-c-0.14.tar.gz"
-* SHA256(json-c-0.14-nodoc.tar.gz)= 99914e644a25201d82ccefa20430f7515c110923360f9ef46755527c02412afa
-* SHA256(json-c-0.14.tar.gz)= b377de08c9b23ca3b37d9a9828107dff1de5ce208ff4ebb35005a794f30c6870
+These can be verified by running "openssl sha -sha256 json-c-0.15.tar.gz"
+* SHA256(json-c-0.15-nodoc.tar.gz)= 99bca4f944b8ced8ae0bbc6310d6a3528ca715e69541793a1ef51f8c5b4b0878
+* SHA256(json-c-0.15.tar.gz)= b8d80a1ddb718b3ba7492916237bbf86609e9709fb007e7f7d4322f02341a4c6
 
 ### MD5 checksums:
-These can be verified by running "openssl md5 json-c-0.14.tar.gz"
-* MD5(json-c-0.14-nodoc.tar.gz)= 4c1073eaf4b5acaee302933b78cf41b2
-* MD5(json-c-0.14.tar.gz)= 72cbb065b43376d825cd521d115ae1f6
+These can be verified by running "openssl md5 json-c-0.15.tar.gz"
+* MD5(json-c-0.15-nodoc.tar.gz)= e6353ee906a552b203caa1cd569406c4
+* MD5(json-c-0.15.tar.gz)= 55f395745ee1cb3a4a39b41636087501
 
 ## Building
 See [README.md](https://github.com/json-c/json-c/blob/master/README.md) for full details.
 To setup JSON-C to build on your system please run:
 
-    tar xzf json-c-0.14.tar.gz
+    tar xzf json-c-0.15.tar.gz
     mkdir build
     cd build
-    cmake -DCMAKE_INSTALL_PREFIX=/some/install/path ../json-c-0.14
+    cmake -DCMAKE_INSTALL_PREFIX=/some/install/path ../json-c-0.15
     make all test install
 
 If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or similar:
 
     mkdir build
     cd build
-    cmake ../json-c-0.14
+    cmake ../json-c-0.15
     msbuild "json-c.vcxproj" /m /verbosity:normal /p:OutDir=lib\
 
 ## Documentation
