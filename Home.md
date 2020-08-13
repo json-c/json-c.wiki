@@ -37,8 +37,7 @@ If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or s
     msbuild "json-c.vcxproj" /m /verbosity:normal /p:OutDir=lib\
 
 ## Documentation
-For detailed information on using json-c, refer to the 
-<a href="http://json-c.github.com/json-c/">Doxygen generated API docs</a>.
+For detailed information on using json-c, refer to the [Doxygen generated API docs](https://json-c.github.io/json-c/).
 
 ## <a href="https://github.com/json-c/json-c">GIT Repository</a>
 
