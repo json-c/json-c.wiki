@@ -14,4 +14,7 @@ There are a variety of things that might be nice to change but that would be ter
 * Make all (most?) of linkhash.h private
     * Remove json_object_get_object()
     * Eliminate theoretically "invalid pointer comparisons" due to LH_EMPTY & LH_FREED (see Issue #641)
+* Cause json_object_get_boolean() to return consistent values, probably by having json_type_object and json_type_array return 1.
+    * Alternately, consider always returning 0 for anything other than json_type_boolean
+    * Alternately, consider returning 1 only if the json_type_object or json_type_array are non-empty
 * ...add more here...
