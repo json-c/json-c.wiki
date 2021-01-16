@@ -39,6 +39,8 @@ If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or s
 ## Documentation
 For detailed information on using json-c, refer to the [Doxygen generated API docs](https://json-c.github.io/json-c/).
 
+See also [List of json-c- tutorials](https://github.com/json-c/json-c/wiki/List-of-json-c-tutorials)
+
 ## <a href="https://github.com/json-c/json-c">GIT Repository</a>
 
 `git clone https://github.com/json-c/json-c.git`
