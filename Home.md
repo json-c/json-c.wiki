@@ -7,6 +7,14 @@ construct JSON objects in C, output them as JSON formatted strings and parse
 JSON formatted strings back into the C representation of JSON objects.
 It aims to conform to <a href="https://tools.ietf.org/html/rfc7159">RFC 7159</a>.
 
+## Documentation
+
+For detailed information on using json-c, refer to the [Doxygen generated API docs](https://json-c.github.io/json-c/).
+
+See also [List of json-c- tutorials](https://github.com/json-c/json-c/wiki/List-of-json-c-tutorials)
+
+## Obtain sources
+
 Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page (Amazon S3)</a>.
 
 ### SHA-256 checksums:
@@ -35,11 +43,6 @@ If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or s
     cd build
     cmake ../json-c-0.15
     msbuild "json-c.vcxproj" /m /verbosity:normal /p:OutDir=lib\
-
-## Documentation
-For detailed information on using json-c, refer to the [Doxygen generated API docs](https://json-c.github.io/json-c/).
-
-See also [List of json-c- tutorials](https://github.com/json-c/json-c/wiki/List-of-json-c-tutorials)
 
 ## <a href="https://github.com/json-c/json-c">GIT Repository</a>
 
