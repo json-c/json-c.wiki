@@ -20,14 +20,14 @@ See also [List of json-c- tutorials](https://github.com/json-c/json-c/wiki/List-
 Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page (Amazon S3)</a>.
 
 ### SHA-256 checksums:
-These can be verified by running "openssl sha -sha256 json-c-0.15.tar.gz"
-* SHA256(json-c-0.15-nodoc.tar.gz)= 99bca4f944b8ced8ae0bbc6310d6a3528ca715e69541793a1ef51f8c5b4b0878
-* SHA256(json-c-0.15.tar.gz)= b8d80a1ddb718b3ba7492916237bbf86609e9709fb007e7f7d4322f02341a4c6
+These can be verified by running "openssl sha -sha256 json-c-0.16.tar.gz"
+* SHA256(json-c-0.16-nodoc.tar.gz)= ac8a3dd6820daaca579b23fbc74664310fbc3d67f52f6707cda67d21dde5570f
+* SHA256(json-c-0.16.tar.gz)= 8e45ac8f96ec7791eaf3bb7ee50e9c2100bbbc87b8d0f1d030c5ba8a0288d96b
 
 ### MD5 checksums:
-These can be verified by running "openssl md5 json-c-0.15.tar.gz"
-* MD5(json-c-0.15-nodoc.tar.gz)= e6353ee906a552b203caa1cd569406c4
-* MD5(json-c-0.15.tar.gz)= 55f395745ee1cb3a4a39b41636087501
+These can be verified by running "openssl md5 json-c-0.16.tar.gz"
+* MD5(json-c-0.16-nodoc.tar.gz)= 0607902c815b6200d2d7a55ba2414e54
+* MD5(json-c-0.16.tar.gz)= 8110782cb2a996da5517f1f27a4bed8e
 
 ## Building
 See [README.md](https://github.com/json-c/json-c/blob/master/README.md) for full details.
