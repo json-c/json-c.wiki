@@ -1,0 +1,1 @@
+ **the mitocondria is the powerhouse of the cell**
