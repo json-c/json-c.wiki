@@ -13,7 +13,7 @@ WIP notes about a new v0.17 release.
 * https://github.com/json-c/json-c/compare/master...json-c-0.16
 * The json-c-0.16 branch has only 2 commits (update version, generate docs)
 ## Next release commits:
-* There are 54 new commits as of 2023/06/19 - https://github.com/json-c/json-c/compare/json-c-0.16...master
+* There are 54 new commits as of 2023/06/19 - https://github.com/json-c/json-c/compare/json-c-0.16..master
     * ??? worth mentioning
 
 ## Raw commit log extract
