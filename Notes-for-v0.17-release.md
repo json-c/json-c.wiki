@@ -1,8 +1,12 @@
 WIP notes about a new v0.17 release.
 
 # Prerequisites/tasks:
-* Collect list of commits
-* Identify additional fixes/improvements that should be included before branching
+* Review existing issues & PRs
+** Close old, irrelevant or obsolete ones
+** Merge useful PRs
+** Identify additional fixes/improvements that should be included before branching
+* Ensure CI builds are working
+* DONE: Collect list of commits (see below)
 * Cross-check commits vs. ChangeLog
 * Run through steps in RELEASE_NOTES.txt
 
