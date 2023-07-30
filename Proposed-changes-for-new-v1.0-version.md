@@ -17,5 +17,6 @@ There are a variety of things that might be nice to change but that would be ter
     * Alternately, consider always returning 0 for anything other than json_type_boolean
     * Alternately, consider returning 1 only if the json_type_object or json_type_array are non-empty
 * Adjust json_object_get_string_len() and other length APIs to use size_t or ssize_t, rather than int.  See one workaround in pr #664, which can then be removed.
+    * Compile with -Wshorten-64-to-32 (if using clang) to catch mismatches, see Issue #808.
 * Remove JSON_C_OBJECT_KEY_IS_CONSTANT
 * ...add more here...
