@@ -3,9 +3,9 @@ WIP notes about a new v0.17 release.
 # Prerequisites/tasks:
 * Review existing issues & PRs
     * DONE: Close old, irrelevant or obsolete ones
-    * Merge useful PRs
-        * `json_patch_apply()` - https://github.com/json-c/json-c/pull/702
-        * stdint types for old copilers - https://github.com/json-c/json-c/pull/679
+    * DONE: Merge useful PRs
+        * DONE: `json_patch_apply()` - https://github.com/json-c/json-c/pull/702
+        * DONE: stdint types for old copilers - https://github.com/json-c/json-c/pull/679
     * Identify additional fixes/improvements that should be included before branching
 * DONE: Ensure CI builds are working
 * DONE: Collect list of commits (see below)
