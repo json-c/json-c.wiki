@@ -10,7 +10,7 @@ WIP notes about a new v0.17 release.
 * DONE: Ensure CI builds are working
 * DONE: Collect list of commits (see below)
 * Wait briefly to see if anyone find further issues (~3-4 days => 8/10)
-* Cross-check commits vs. ChangeLog
+* DONE: Cross-check commits vs. ChangeLog
 * Run through steps in RELEASE_NOTES.txt
 
 ***
