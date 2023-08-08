@@ -20,8 +20,7 @@ WIP notes about a new v0.17 release.
 * https://github.com/json-c/json-c/compare/master...json-c-0.16
 * The json-c-0.16 branch has only 2 commits (update version, generate docs)
 ## Next release commits:
-* There are 54 new commits as of 2023/06/19 - https://github.com/json-c/json-c/compare/json-c-0.16..master
-    * ??? worth mentioning
+* There are 84 new commits as of 2023/08/08 - https://github.com/json-c/json-c/compare/json-c-0.16...master
 
 ## Raw commit log extract
 Clean these up and drop in ChangeLog (if not already present)
@@ -53,7 +52,6 @@ Clean these up and drop in ChangeLog (if not already present)
 * Fix the expected output for test_set_serializer.
 * Add test to check for the memory leak mentioned in issue #781
 * Fix memory leak with emtpy strings in json_object_set_string
-*
 * Fix issue #775 - use a loop instead of list(TRANSFORM ...) to support cmake < 3.12.
 * Merge pull request #776 from stoeckmann/typo ; Fix typo
 * Fix #771/#768 by marking usage() as "noreturn" instead of using "FALLTHRU" in the case statement where it'd called.
@@ -68,4 +66,14 @@ Clean these up and drop in ChangeLog (if not already present)
 * Update the master branch to version 16.99
 * Clarify how to set the uploaded release tarballs to be publically readable.
 * json_object_from_fd_ex: fail if file is too large
-
+* Create a json_pointer_private.h and move a few things there, fix test warnings, note array_list_insert_idx is private.* Add comments describing when the fields of the internal struct json_pointer_get_result are valid.
+* Fix an uninitialized memory access in json_pointer.
+* Adjust the behavior of the args passed to json_patch_apply to make it easier to do in place modifications, and add a struct json_patch_error to report more details on failures.
+* Enable all disabled tests, add a few more including some with null documents.
+* Fix json_patch_apply handling of removing the whole document (i.e. "path":"").
+* Work around a somewhat misleading warning about "a function declaration without a prototype is deprecated in all versions of C" in test1.c
+* Don't export json_pointer_get_internal, move json_object_array_insert_idx and json_patch_apply to the JSONC_0.17 section in json-c.sym
+* json_patch: add first implementation only with patch application
+* Added option to disable app build
+* PR #679: add workaround for old compilers w/o stdint.h (i.e. VS2008 and earlier)
+* Fix issue #823: add back json_number_chars, but only because it's part of the public API.
