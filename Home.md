@@ -62,5 +62,3 @@ it under the terms of the MIT License.
 ## Checksums for older releases
 
 See https://github.com/json-c/json-c/wiki/Old-Releases
-
-test
