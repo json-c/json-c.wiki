@@ -9,6 +9,8 @@ Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/re
 ## Checksums for older releases
 
 SHA-256 Checksums:
+* SHA2-256(json-c-0.19-nodoc.tar.gz)= 704927172443309a8efeb162060bb215548e1286e5568514007dd2cc35a0a164
+* SHA2-256(json-c-0.19.tar.gz)= 37ad0249902e301bd9052bf712e511fcc6acff4ecaad4b5900aad9ce564e26de
 * SHA2-256(json-c-0.18-nodoc.tar.gz)= 602cdefc1d2aab8318fc0814b7ce7d59e72514d4276ca3eff92f35f86cf1c160
 * SHA2-256(json-c-0.18.tar.gz)= 876ab046479166b869afc6896d288183bbc0e5843f141200c677b3e8dfb11724
 * SHA256(json-c-0.17-nodoc.tar.gz)= 8df3b66597333dd365762cab2de2ff68e41e3808a04b692e696e0550648eefaa
@@ -34,6 +36,8 @@ SHA-256 Checksums:
 * 702a486c9bf8e19137d484ab5c49b4ad314eb5e1fe37062a72c0a0fa39439475  json-c-0.9.tar.gz
 
 MD5 Checksums:
+* MD5(json-c-0.19-nodoc.tar.gz)= 09b70a19758b4ec8abf3f9e7880bf09b
+* MD5(json-c-0.19.tar.gz)= 5678f1373ba51e0041b574c0411c696b
 * MD5(json-c-0.18-nodoc.tar.gz)= e795aadd85376623777ff0fd259bebab
 * MD5(json-c-0.18.tar.gz)= e6593766de7d8aa6e3a7e67ebf1e522f
 * MD5(json-c-0.17-nodoc.tar.gz)= cafa58c69204e58e14a7e6d9211fd711
