@@ -18,30 +18,31 @@ See also [List of json-c- tutorials](https://github.com/json-c/json-c/wiki/List-
 Fetch release tarballs from <a href="https://s3.amazonaws.com/json-c_releases/releases/index.html">the downloads page (Amazon S3)</a>.
 
 ### SHA-256 checksums:
-These can be verified by running "openssl sha1 -sha256 json-c-0.18.tar.gz"
-* SHA2-256(json-c-0.18-nodoc.tar.gz)= 602cdefc1d2aab8318fc0814b7ce7d59e72514d4276ca3eff92f35f86cf1c160
-* SHA2-256(json-c-0.18.tar.gz)= 876ab046479166b869afc6896d288183bbc0e5843f141200c677b3e8dfb11724
+These can be verified by running "openssl sha1 -sha256 json-c-0.19.tar.gz"
+
+* SHA2-256(json-c-0.19-nodoc.tar.gz)= 704927172443309a8efeb162060bb215548e1286e5568514007dd2cc35a0a164
+* SHA2-256(json-c-0.19.tar.gz)= 37ad0249902e301bd9052bf712e511fcc6acff4ecaad4b5900aad9ce564e26de
 
 ### MD5 checksums:
-These can be verified by running "openssl md5 json-c-0.18.tar.gz"
-* MD5(json-c-0.18-nodoc.tar.gz)= e795aadd85376623777ff0fd259bebab
-* MD5(json-c-0.18.tar.gz)= e6593766de7d8aa6e3a7e67ebf1e522f
+These can be verified by running "openssl md5 json-c-0.19.tar.gz"
+* MD5(json-c-0.19-nodoc.tar.gz)= 09b70a19758b4ec8abf3f9e7880bf09b
+* MD5(json-c-0.19.tar.gz)= 5678f1373ba51e0041b574c0411c696b
 
 ## Building
 See [README.md](https://github.com/json-c/json-c/blob/master/README.md) for full details.
 To setup JSON-C to build on your system please run:
 
-    tar xzf json-c-0.18.tar.gz
+    tar xzf json-c-0.19.tar.gz
     mkdir build
     cd build
-    cmake -DCMAKE_INSTALL_PREFIX=/some/install/path ../json-c-0.18
+    cmake -DCMAKE_INSTALL_PREFIX=/some/install/path ../json-c-0.19
     make all test install
 
 If you are on Win32, from a Visual Studio "x64 Native Tools Command Prompt" or similar:
 
     mkdir build
     cd build
-    cmake ../json-c-0.18
+    cmake ../json-c-0.19
     msbuild "json-c.vcxproj" /m /verbosity:normal /p:OutDir=lib\
 
 ## <a href="https://github.com/json-c/json-c">GIT Repository</a>
